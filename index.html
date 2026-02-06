@@ -1,400 +1,426 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Globe, 
-  Ship, 
-  BarChart3, 
-  CheckCircle2, 
-  MapPin, 
-  Mail, 
-  Phone, 
-  ChevronRight, 
-  Menu, 
-  X,
-  ArrowRight,
-  ShieldCheck,
-  Zap,
-  Box,
-  Factory
-} from 'lucide-react';
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nile Trading | Global Commerce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .nav-scrolled { @apply bg-white shadow-md py-3; }
+        .nav-transparent { @apply bg-transparent py-6; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
 
-const Logo = ({ className = "w-10 h-10", iconClass = "text-white" }) => (
-  <div className={`${className} bg-blue-900 rounded-lg flex items-center justify-center shadow-lg`}>
-    <svg viewBox="0 0 100 100" className={`w-7 h-7 ${iconClass} fill-current`}>
-      {/* Stylized Obelisk */}
-      <path d="M45 70 L50 15 L55 70 Z" />
-      <path d="M48 10 L50 5 L52 10 Z" opacity="0.8" />
-      {/* Stylized Waves */}
-      <path d="M20 75 Q35 65 50 75 T80 75" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-      <path d="M25 85 Q40 75 55 85 T85 85" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity="0.6" />
-    </svg>
-  </div>
-);
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer">
+                <!-- Logo -->
+                <div class="w-10 h-10 bg-blue-900 rounded-lg flex items-center justify-center shadow-lg">
+                    <svg viewBox="0 0 100 100" class="w-7 h-7 text-white fill-current">
+                        <path d="M45 70 L50 15 L55 70 Z" />
+                        <path d="M48 10 L50 5 L52 10 Z" opacity="0.8" />
+                        <path d="M20 75 Q35 65 50 75 T80 75" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                        <path d="M25 85 Q40 75 55 85 T85 85" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+                    </svg>
+                </div>
+                <span id="nav-brand" class="text-2xl font-black tracking-tighter text-white">NILE TRADING</span>
+            </div>
 
-const App = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [formStatus, setFormStatus] = useState(null);
+            <div class="hidden md:flex items-center space-x-10">
+                <a href="#about" class="nav-link font-semibold text-sm uppercase tracking-widest text-white hover:text-blue-500 transition-colors">About</a>
+                <a href="#services" class="nav-link font-semibold text-sm uppercase tracking-widest text-white hover:text-blue-500 transition-colors">Services</a>
+                <a href="#contact" class="nav-link font-semibold text-sm uppercase tracking-widest text-white hover:text-blue-500 transition-colors">Contact</a>
+                <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-7 py-2.5 rounded-full font-bold text-sm uppercase tracking-wider transition-all shadow-lg hover:shadow-blue-500/30">
+                    Contact Us
+                </a>
+            </div>
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setFormStatus('sending');
-    setTimeout(() => {
-      setFormStatus('success');
-    }, 1500);
-  };
-
-  const services = [
-    {
-      title: "Global Commodities",
-      desc: "Specializing in the sourcing and distribution of essential raw materials and agricultural products across continents.",
-      icon: <Globe className="w-6 h-6" />
-    },
-    {
-      title: "Industrial Machinery",
-      desc: "Providing high-precision equipment and spare parts for the construction, manufacturing, and energy sectors.",
-      icon: <Ship className="w-6 h-6" />
-    },
-    {
-      title: "Energy Plants",
-      desc: "Comprehensive procurement and logistics for power generation facilities, renewable energy components, and grid infrastructure.",
-      icon: <Factory className="w-6 h-6" />
-    },
-    {
-      title: "Textiles & Apparel",
-      desc: "Partnering with sustainable factories to supply high-quality fabrics and finished garments worldwide.",
-      icon: <Box className="w-6 h-6" />
-    }
-  ];
-
-  const navLinks = ['About', 'Services', 'Contact'];
-
-  return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
-      {/* Navigation */}
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-md py-3' : 'bg-transparent py-6'}`}>
-        <div className="container mx-auto px-6 flex justify-between items-center">
-          <div className="flex items-center space-x-3 cursor-pointer">
-            <Logo iconClass={scrolled ? 'text-white' : 'text-white'} />
-            <span className={`text-2xl font-black tracking-tighter ${scrolled ? 'text-blue-900' : 'text-white'}`}>NILE TRADING</span>
-          </div>
-
-          <div className="hidden md:flex items-center space-x-10">
-            {navLinks.map((item) => (
-              <a 
-                key={item} 
-                href={`#${item.toLowerCase()}`} 
-                className={`font-semibold text-sm uppercase tracking-widest hover:text-blue-500 transition-colors ${scrolled ? 'text-slate-700' : 'text-white'}`}
-              >
-                {item}
-              </a>
-            ))}
-            <a href="#contact" className="bg-blue-600 hover:bg-blue-700 text-white px-7 py-2.5 rounded-full font-bold text-sm uppercase tracking-wider transition-all shadow-lg hover:shadow-blue-500/30">
-              Contact Us
-            </a>
-          </div>
-
-          <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? <X className={scrolled ? 'text-slate-900' : 'text-white'} /> : <Menu className={scrolled ? 'text-slate-900' : 'text-white'} />}
-          </button>
+            <button class="md:hidden text-white" id="menu-btn">
+                <i data-lucide="menu" id="menu-icon"></i>
+            </button>
         </div>
 
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden bg-white absolute top-full left-0 w-full shadow-2xl p-8 flex flex-col space-y-6 animate-in slide-in-from-top duration-300">
-            {navLinks.map((item) => (
-              <a 
-                key={item} 
-                href={`#${item.toLowerCase()}`} 
-                className="text-slate-800 text-xl font-bold py-2 border-b border-slate-100"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {item}
-              </a>
-            ))}
-            <a href="#contact" className="bg-blue-600 text-white px-6 py-4 rounded-xl font-bold text-lg shadow-lg text-center" onClick={() => setIsMenuOpen(false)}>Contact Us</a>
-          </div>
-        )}
-      </nav>
-
-      {/* Hero Section */}
-      <section className="relative h-[90vh] flex items-center overflow-hidden bg-slate-900">
-        <div className="absolute inset-0">
-          <img 
-            src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=2070" 
-            alt="Dubai Skyline" 
-            className="w-full h-full object-cover opacity-50"
-          />
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white absolute top-full left-0 w-full shadow-2xl p-8 flex flex-col space-y-6">
+            <a href="#about" class="mobile-link text-slate-800 text-xl font-bold py-2 border-b border-slate-100">About</a>
+            <a href="#services" class="mobile-link text-slate-800 text-xl font-bold py-2 border-b border-slate-100">Services</a>
+            <a href="#contact" class="mobile-link text-slate-800 text-xl font-bold py-2 border-b border-slate-100">Contact</a>
+            <a href="#contact" class="mobile-link bg-blue-600 text-white px-6 py-4 rounded-xl font-bold text-lg shadow-lg text-center">Contact Us</a>
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/40 to-transparent"></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[90vh] flex items-center overflow-hidden bg-slate-900">
+        <div class="absolute inset-0">
+            <img 
+                src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=2070" 
+                alt="Dubai Skyline" 
+                class="w-full h-full object-cover opacity-50"
+            />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/40 to-transparent"></div>
         
-        <div className="container mx-auto px-6 relative z-10 pt-10">
-          <div className="max-w-4xl">
-            <h1 className="text-6xl md:text-8xl font-black text-white mb-8 leading-[1.1] tracking-tighter">
-              Empowering Global Commerce. <br />
-              <span className="text-blue-500">Unlocking Markets.</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-slate-300 mb-12 leading-relaxed max-w-2xl font-light">
-              Nile Trading is a premier general trading house. We specialize in seamless logistics, cross-border sourcing, and strategic supply chain management for businesses worldwide.
-            </p>
-            <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
-              <a href="#contact" className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 rounded-xl font-bold text-lg transition-all flex items-center justify-center shadow-xl shadow-blue-600/20">
-                Partner With Us <ArrowRight className="ml-2 w-5 h-5" />
-              </a>
-              <a href="#services" className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 px-10 py-5 rounded-xl font-bold text-lg transition-all text-center">
-                Our Services
-              </a>
+        <div class="container mx-auto px-6 relative z-10 pt-10">
+            <div class="max-w-4xl">
+                <h1 class="text-6xl md:text-8xl font-black text-white mb-8 leading-[1.1] tracking-tighter">
+                    Empowering Global Commerce. <br />
+                    <span class="text-blue-500">Unlocking Markets.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-slate-300 mb-12 leading-relaxed max-w-2xl font-light">
+                    Nile Trading is a premier general trading house. We specialize in seamless logistics, cross-border sourcing, and strategic supply chain management for businesses worldwide.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 rounded-xl font-bold text-lg transition-all flex items-center justify-center shadow-xl shadow-blue-600/20">
+                        Partner With Us <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </a>
+                    <a href="#services" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 px-10 py-5 rounded-xl font-bold text-lg transition-all text-center">
+                        Our Services
+                    </a>
+                </div>
             </div>
-          </div>
         </div>
-      </section>
+    </section>
 
-      {/* About Section */}
-      <section id="about" className="py-32 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-20">
-            <div className="lg:w-1/2">
-              <div className="relative">
-                <div className="absolute -top-10 -left-10 w-40 h-40 bg-blue-50 rounded-full -z-10 animate-pulse"></div>
-                <img 
-                  src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=1000" 
-                  alt="Logistics Operations" 
-                  className="rounded-3xl shadow-2xl relative z-10"
-                />
-                <div className="absolute -bottom-8 -right-8 bg-blue-900 p-8 rounded-2xl shadow-2xl max-w-xs z-20 text-white">
-                  <div className="flex items-center space-x-3 mb-3">
-                    <ShieldCheck className="text-blue-400 w-8 h-8" />
-                    <span className="font-bold text-xl">ISO Certified</span>
-                  </div>
-                  <p className="text-sm text-blue-100 opacity-80">Adhering to the highest international standards of quality and trade compliance.</p>
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-20">
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <div class="absolute -top-10 -left-10 w-40 h-40 bg-blue-50 rounded-full -z-10 animate-pulse"></div>
+                        <img 
+                            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=1000" 
+                            alt="Logistics Operations" 
+                            class="rounded-3xl shadow-2xl relative z-10"
+                        />
+                        <div class="absolute -bottom-8 -right-8 bg-blue-900 p-8 rounded-2xl shadow-2xl max-w-xs z-20 text-white">
+                            <div class="flex items-center space-x-3 mb-3">
+                                <i data-lucide="shield-check" class="text-blue-400 w-8 h-8"></i>
+                                <span class="font-bold text-xl">ISO Certified</span>
+                            </div>
+                            <p class="text-sm text-blue-100 opacity-80">Adhering to the highest international standards of quality and trade compliance.</p>
+                        </div>
+                    </div>
                 </div>
-              </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-blue-600 font-black uppercase tracking-[0.2em] text-sm mb-6">Our Heritage</h2>
+                    <h3 class="text-5xl font-extrabold text-slate-900 mb-8 leading-tight">A Legacy of Reliability.</h3>
+                    <p class="text-xl text-slate-600 mb-8 leading-relaxed">
+                        Founded on the principles of integrity and operational excellence, Nile Trading has grown from a specialized regional merchant into a global powerhouse. Our name reflects our deep-rooted heritage and our ability to bridge vast markets.
+                    </p>
+                    <p class="text-xl text-slate-600 mb-10 leading-relaxed font-light">
+                        Operating from our strategic global hub, we leverage world-class infrastructure and specialized trade environments to provide our clients with cost-effective, rapid-response solutions.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-center space-x-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i>
+                            <span class="text-slate-800 font-bold text-sm">Direct Manufacturer Sourcing</span>
+                        </div>
+                        <div class="flex items-center space-x-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i>
+                            <span class="text-slate-800 font-bold text-sm">Expert Customs Clearance</span>
+                        </div>
+                        <div class="flex items-center space-x-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i>
+                            <span class="text-slate-800 font-bold text-sm">Strategic Warehousing</span>
+                        </div>
+                        <div class="flex items-center space-x-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i>
+                            <span class="text-slate-800 font-bold text-sm">Trade Risk Mitigation</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div className="lg:w-1/2">
-              <h2 className="text-blue-600 font-black uppercase tracking-[0.2em] text-sm mb-6">Our Heritage</h2>
-              <h3 className="text-5xl font-extrabold text-slate-900 mb-8 leading-tight">A Legacy of Reliability.</h3>
-              <p className="text-xl text-slate-600 mb-8 leading-relaxed">
-                Founded on the principles of integrity and operational excellence, Nile Trading has grown from a specialized regional merchant into a global powerhouse. Our name reflects our deep-rooted heritage and our ability to bridge vast markets.
-              </p>
-              <p className="text-xl text-slate-600 mb-10 leading-relaxed font-light">
-                Operating from our strategic global hub, we leverage world-class infrastructure and specialized trade environments to provide our clients with cost-effective, rapid-response solutions.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {[
-                  "Direct Manufacturer Sourcing",
-                  "Expert Customs Clearance",
-                  "Strategic Warehousing",
-                  "Trade Risk Mitigation"
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center space-x-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
-                    <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" />
-                    <span className="text-slate-800 font-bold text-sm">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
-      </section>
+    </section>
 
-      {/* Services Section */}
-      <section id="services" className="py-32 bg-slate-900 text-white">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
-            <div className="max-w-2xl">
-              <h2 className="text-blue-400 font-black uppercase tracking-[0.2em] text-sm mb-6">What We Do</h2>
-              <h3 className="text-5xl font-extrabold mb-0">Comprehensive Trading Solutions.</h3>
+    <!-- Services Section -->
+    <section id="services" class="py-32 bg-slate-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+                <div class="max-w-2xl">
+                    <h2 class="text-blue-400 font-black uppercase tracking-[0.2em] text-sm mb-6">What We Do</h2>
+                    <h3 class="text-5xl font-extrabold mb-0">Comprehensive Trading Solutions.</h3>
+                </div>
+                <p class="text-xl text-slate-400 max-w-md font-light">
+                    We manage the entire lifecycle of trade, from discovery and quality control to final delivery at your doorstep.
+                </p>
             </div>
-            <p className="text-xl text-slate-400 max-w-md font-light">
-              We manage the entire lifecycle of trade, from discovery and quality control to final delivery at your doorstep.
-            </p>
-          </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {services.map((service, i) => (
-              <div key={i} className="bg-white/5 border border-white/10 p-10 rounded-3xl hover:bg-blue-600 transition-all duration-500 group cursor-default">
-                <div className="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-8 group-hover:bg-white group-hover:text-blue-600 transition-colors duration-500 shadow-xl">
-                  {service.icon}
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-white/5 border border-white/10 p-10 rounded-3xl hover:bg-blue-600 transition-all duration-500 group cursor-default">
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-8 group-hover:bg-white group-hover:text-blue-600 transition-colors duration-500 shadow-xl">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Global Commodities</h4>
+                    <p class="text-slate-400 leading-relaxed mb-8 group-hover:text-blue-50 transition-colors">Specializing in the sourcing and distribution of essential raw materials and agricultural products across continents.</p>
+                    <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-blue-600 transition-all">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </div>
                 </div>
-                <h4 className="text-2xl font-bold mb-4">{service.title}</h4>
-                <p className="text-slate-400 leading-relaxed mb-8 group-hover:text-blue-50 transition-colors">{service.desc}</p>
-                <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-blue-600 transition-all">
-                  <ChevronRight className="w-5 h-5" />
+                <!-- Service 2 -->
+                <div class="bg-white/5 border border-white/10 p-10 rounded-3xl hover:bg-blue-600 transition-all duration-500 group cursor-default">
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-8 group-hover:bg-white group-hover:text-blue-600 transition-colors duration-500 shadow-xl">
+                        <i data-lucide="ship" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Industrial Machinery</h4>
+                    <p class="text-slate-400 leading-relaxed mb-8 group-hover:text-blue-50 transition-colors">Providing high-precision equipment and spare parts for the construction, manufacturing, and energy sectors.</p>
+                    <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-blue-600 transition-all">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </div>
                 </div>
-              </div>
-            ))}
-          </div>
+                <!-- Service 3 -->
+                <div class="bg-white/5 border border-white/10 p-10 rounded-3xl hover:bg-blue-600 transition-all duration-500 group cursor-default">
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-8 group-hover:bg-white group-hover:text-blue-600 transition-colors duration-500 shadow-xl">
+                        <i data-lucide="factory" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Energy Plants</h4>
+                    <p class="text-slate-400 leading-relaxed mb-8 group-hover:text-blue-50 transition-colors">Comprehensive procurement and logistics for power generation facilities and grid infrastructure.</p>
+                    <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-blue-600 transition-all">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <!-- Service 4 -->
+                <div class="bg-white/5 border border-white/10 p-10 rounded-3xl hover:bg-blue-600 transition-all duration-500 group cursor-default">
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-8 group-hover:bg-white group-hover:text-blue-600 transition-colors duration-500 shadow-xl">
+                        <i data-lucide="box" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Textiles & Apparel</h4>
+                    <p class="text-slate-400 leading-relaxed mb-8 group-hover:text-blue-50 transition-colors">Partnering with sustainable factories to supply high-quality fabrics and garments worldwide.</p>
+                    <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-blue-600 transition-all">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </div>
         </div>
-      </section>
+    </section>
 
-      {/* Lead Conversion Form Section */}
-      <section id="contact" className="py-32 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto bg-slate-900 rounded-[3rem] overflow-hidden shadow-2xl flex flex-col lg:flex-row">
-            <div className="lg:w-2/5 p-12 lg:p-20 text-white bg-blue-900 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-800/20 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-              
-              <h3 className="text-4xl font-black mb-8 relative z-10">Ready to scale your supply chain?</h3>
-              <p className="text-blue-100 text-lg mb-12 opacity-80 relative z-10">
-                Contact our trading specialists today for a tailored quote and comprehensive consultation.
-              </p>
-              
-              <div className="space-y-8 relative z-10">
-                <div className="flex items-center space-x-5">
-                  <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center">
-                    <MapPin className="w-6 h-6 text-blue-400" />
-                  </div>
-                  <div>
-                    <p className="text-blue-300 text-xs font-bold uppercase tracking-widest">Headquarters</p>
-                    <p className="font-bold text-sm">Dubai, UAE</p>
-                  </div>
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto bg-slate-900 rounded-[3rem] overflow-hidden shadow-2xl flex flex-col lg:flex-row">
+                <div class="lg:w-2/5 p-12 lg:p-20 text-white bg-blue-900 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-blue-800/20 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                    
+                    <h3 class="text-4xl font-black mb-8 relative z-10">Ready to scale your supply chain?</h3>
+                    <p class="text-blue-100 text-lg mb-12 opacity-80 relative z-10">
+                        Contact our trading specialists today for a tailored quote and comprehensive consultation.
+                    </p>
+                    
+                    <div class="space-y-8 relative z-10">
+                        <div class="flex items-center space-x-5">
+                            <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-blue-400">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+                            <div>
+                                <p class="text-blue-300 text-xs font-bold uppercase tracking-widest">Headquarters</p>
+                                <p class="font-bold text-sm">Dubai, UAE</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-5">
+                            <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-blue-400">
+                                <i data-lucide="mail"></i>
+                            </div>
+                            <div>
+                                <p class="text-blue-300 text-xs font-bold uppercase tracking-widest">Direct Email</p>
+                                <p class="font-bold text-sm">trade@niletrading.ae</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-5">
+                            <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-blue-400">
+                                <i data-lucide="phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-blue-300 text-xs font-bold uppercase tracking-widest">Phone Support</p>
+                                <p class="font-bold text-sm">+971 4 555 1234</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div className="flex items-center space-x-5">
-                  <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center">
-                    <Mail className="w-6 h-6 text-blue-400" />
-                  </div>
-                  <div>
-                    <p className="text-blue-300 text-xs font-bold uppercase tracking-widest">Direct Email</p>
-                    <p className="font-bold text-sm">trade@niletrading.ae</p>
-                  </div>
+
+                <div class="lg:w-3/5 p-12 lg:p-20 bg-white">
+                    <form id="contact-form" class="space-y-8">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="text-xs font-black uppercase tracking-widest text-slate-400">Full Name</label>
+                                <input required type="text" class="w-full px-0 py-3 rounded-none border-b-2 border-slate-100 focus:border-blue-600 outline-none transition-all placeholder:text-slate-300 font-medium" placeholder="e.g. John Doe">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-black uppercase tracking-widest text-slate-400">Email Address</label>
+                                <input required type="email" class="w-full px-0 py-3 rounded-none border-b-2 border-slate-100 focus:border-blue-600 outline-none transition-all placeholder:text-slate-300 font-medium" placeholder="john@company.com">
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label class="text-xs font-black uppercase tracking-widest text-slate-400">Phone Number</label>
+                            <input required type="tel" class="w-full px-0 py-3 rounded-none border-b-2 border-slate-100 focus:border-blue-600 outline-none transition-all placeholder:text-slate-300 font-medium" placeholder="+971 50 000 0000">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs font-black uppercase tracking-widest text-slate-400">Requirements</label>
+                            <textarea rows="4" class="w-full px-0 py-3 rounded-none border-b-2 border-slate-100 focus:border-blue-600 outline-none transition-all placeholder:text-slate-300 font-medium resize-none" placeholder="Tell us about your sourcing needs..."></textarea>
+                        </div>
+                        
+                        <div id="form-success" class="hidden bg-green-50 text-green-700 p-6 rounded-2xl flex items-center space-x-4">
+                            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                            <span class="font-bold">Contact request sent. Our team will contact you within 24 hours.</span>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="group w-full bg-slate-900 text-white py-6 rounded-2xl font-black text-lg hover:bg-blue-600 transition-all flex items-center justify-center shadow-xl hover:shadow-blue-600/30">
+                            <span id="btn-text">Contact Us</span>
+                            <i data-lucide="chevron-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </form>
                 </div>
-                <div className="flex items-center space-x-5">
-                  <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center">
-                    <Phone className="w-6 h-6 text-blue-400" />
-                  </div>
-                  <div>
-                    <p className="text-blue-300 text-xs font-bold uppercase tracking-widest">Phone Support</p>
-                    <p className="font-bold text-sm">+971 4 555 1234</p>
-                  </div>
-                </div>
-              </div>
             </div>
-
-            <div className="lg:w-3/5 p-12 lg:p-20 bg-white">
-              <form onSubmit={handleSubmit} className="space-y-8">
-                <div className="grid md:grid-cols-2 gap-8">
-                  <div className="space-y-2">
-                    <label className="text-xs font-black uppercase tracking-widest text-slate-400">Full Name</label>
-                    <input 
-                      required
-                      type="text" 
-                      className="w-full px-0 py-3 rounded-none border-b-2 border-slate-100 focus:border-blue-600 outline-none transition-all placeholder:text-slate-300 font-medium"
-                      placeholder="e.g. John Doe"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-xs font-black uppercase tracking-widest text-slate-400">Email Address</label>
-                    <input 
-                      required
-                      type="email" 
-                      className="w-full px-0 py-3 rounded-none border-b-2 border-slate-100 focus:border-blue-600 outline-none transition-all placeholder:text-slate-300 font-medium"
-                      placeholder="john@company.com"
-                    />
-                  </div>
-                </div>
-                
-                <div className="space-y-2">
-                  <label className="text-xs font-black uppercase tracking-widest text-slate-400">Phone Number</label>
-                  <input 
-                    required
-                    type="tel" 
-                    className="w-full px-0 py-3 rounded-none border-b-2 border-slate-100 focus:border-blue-600 outline-none transition-all placeholder:text-slate-300 font-medium"
-                    placeholder="+971 50 000 0000"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-xs font-black uppercase tracking-widest text-slate-400">Requirements</label>
-                  <textarea 
-                    rows="4" 
-                    className="w-full px-0 py-3 rounded-none border-b-2 border-slate-100 focus:border-blue-600 outline-none transition-all placeholder:text-slate-300 font-medium resize-none"
-                    placeholder="Tell us about your sourcing needs..."
-                  ></textarea>
-                </div>
-                
-                {formStatus === 'success' ? (
-                  <div className="bg-green-50 text-green-700 p-6 rounded-2xl flex items-center space-x-4 animate-in fade-in zoom-in">
-                    <CheckCircle2 className="w-6 h-6" />
-                    <span className="font-bold">Contact request sent. Our team will contact you within 24 hours.</span>
-                  </div>
-                ) : (
-                  <button 
-                    disabled={formStatus === 'sending'}
-                    className={`group w-full bg-slate-900 text-white py-6 rounded-2xl font-black text-lg hover:bg-blue-600 transition-all flex items-center justify-center shadow-xl hover:shadow-blue-600/30 ${formStatus === 'sending' ? 'opacity-70' : ''}`}
-                  >
-                    {formStatus === 'sending' ? 'Sending Request...' : 'Contact Us'}
-                    <ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </button>
-                )}
-              </form>
-            </div>
-          </div>
         </div>
-      </section>
+    </section>
 
-      {/* Footer */}
-      <footer className="bg-slate-950 text-slate-500 py-24">
-        <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
-            <div className="col-span-1 lg:col-span-1">
-              <div className="flex items-center space-x-3 mb-8">
-                <Logo className="w-8 h-8" />
-                <span className="text-2xl font-black text-white tracking-tighter">NILE TRADING</span>
-              </div>
-              <p className="mb-8 leading-relaxed text-sm">
-                A leading general trading house driving global commerce with efficiency and absolute integrity.
-              </p>
-            </div>
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-500 py-24">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-1 lg:col-span-1">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <div class="w-8 h-8 bg-blue-900 rounded-lg flex items-center justify-center shadow-lg text-white">
+                            <svg viewBox="0 0 100 100" class="w-5 h-5 fill-current">
+                                <path d="M45 70 L50 15 L55 70 Z" />
+                                <path d="M48 10 L50 5 L52 10 Z" opacity="0.8" />
+                                <path d="M20 75 Q35 65 50 75 T80 75" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <span class="text-2xl font-black text-white tracking-tighter">NILE TRADING</span>
+                    </div>
+                    <p class="mb-8 leading-relaxed text-sm">
+                        A leading general trading house driving global commerce with efficiency and absolute integrity.
+                    </p>
+                </div>
 
-            <div>
-              <h5 className="text-white font-black text-xs uppercase tracking-widest mb-8">Navigation</h5>
-              <ul className="space-y-4 text-sm font-medium">
-                {['Home', 'About Us', 'Our Services', 'Global Network', 'Contact'].map(link => (
-                  <li key={link}><a href="#" className="hover:text-blue-400 transition-colors">{link}</a></li>
-                ))}
-              </ul>
-            </div>
+                <div>
+                    <h5 class="text-white font-black text-xs uppercase tracking-widest mb-8">Navigation</h5>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-blue-400 transition-colors">About Us</a></li>
+                        <li><a href="#services" class="hover:text-blue-400 transition-colors">Our Services</a></li>
+                        <li><a href="#contact" class="hover:text-blue-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
 
-            <div>
-              <h5 className="text-white font-black text-xs uppercase tracking-widest mb-8">Compliance</h5>
-              <ul className="space-y-4 text-sm font-medium">
-                {['Trade Compliance', 'Privacy Policy', 'Cookie Policy', 'Anti-Bribery Policy'].map(link => (
-                  <li key={link}><a href="#" className="hover:text-blue-400 transition-colors">{link}</a></li>
-                ))}
-              </ul>
-            </div>
+                <div>
+                    <h5 class="text-white font-black text-xs uppercase tracking-widest mb-8">Compliance</h5>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Trade Compliance</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Cookie Policy</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Anti-Bribery Policy</a></li>
+                    </ul>
+                </div>
 
-            <div>
-              <h5 className="text-white font-black text-xs uppercase tracking-widest mb-8">Newsletter</h5>
-              <p className="mb-6 text-xs leading-relaxed">Join our mailing list for global market insights.</p>
-              <div className="flex flex-col space-y-3">
-                <input 
-                  type="email" 
-                  placeholder="Email address" 
-                  className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 w-full outline-none focus:border-blue-500 text-white text-sm" 
-                />
-                <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-xl transition-all font-bold text-sm">
-                  Subscribe
-                </button>
-              </div>
+                <div>
+                    <h5 class="text-white font-black text-xs uppercase tracking-widest mb-8">Newsletter</h5>
+                    <p class="mb-6 text-xs leading-relaxed">Join our mailing list for global market insights.</p>
+                    <div class="flex flex-col space-y-3">
+                        <input type="email" placeholder="Email address" class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 w-full outline-none focus:border-blue-500 text-white text-sm">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-xl transition-all font-bold text-sm">Subscribe</button>
+                    </div>
+                </div>
             </div>
-          </div>
-          
-          <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest font-bold">
-            <p>© 2026 Nile Trading FZCO. All Rights Reserved.</p>
-            <p className="mt-4 md:mt-0 opacity-50">Global Operations | Dubai HQ</p>
-          </div>
+            
+            <div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest font-bold">
+                <p>© 2026 Nile Trading FZCO. All Rights Reserved.</p>
+                <p class="mt-4 md:mt-0 opacity-50">Global Operations | Dubai HQ</p>
+            </div>
         </div>
-      </footer>
-    </div>
-  );
-};
+    </footer>
 
-export default App;
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Logic
+        const navbar = document.getElementById('navbar');
+        const navBrand = document.getElementById('nav-brand');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const menuBtn = document.getElementById('menu-btn');
+
+        window.onscroll = () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md', 'py-3');
+                navbar.classList.remove('bg-transparent', 'py-6');
+                navBrand.classList.add('text-blue-900');
+                navBrand.classList.remove('text-white');
+                menuBtn.classList.add('text-slate-900');
+                menuBtn.classList.remove('text-white');
+                navLinks.forEach(link => {
+                    link.classList.add('text-slate-700');
+                    link.classList.remove('text-white');
+                });
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md', 'py-3');
+                navbar.classList.add('bg-transparent', 'py-6');
+                navBrand.classList.remove('text-blue-900');
+                navBrand.classList.add('text-white');
+                menuBtn.classList.remove('text-slate-900');
+                menuBtn.classList.add('text-white');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-slate-700');
+                    link.classList.add('text-white');
+                });
+            }
+        };
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuBtn.innerHTML = '<i data-lucide="x"></i>';
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i data-lucide="menu"></i>';
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i data-lucide="menu"></i>';
+                isMenuOpen = false;
+                lucide.createIcons();
+            });
+        });
+
+        // Form Handling
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            btnText.innerText = 'Sending Request...';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                contactForm.classList.add('hidden');
+                formSuccess.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
